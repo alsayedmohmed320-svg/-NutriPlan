@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - Meals & Recipes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-72 bg-white border-r border-gray-200 flex flex-col z-40 transition-transform duration-300">
+      <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center">
+              <i class="text-lg text-white fas fa-leaf"></i>
+            </div>
+            <div>
+              <h1 class="text-xl font-bold text-gray-900">NutriPlan</h1>
+              <p class="text-xs text-gray-500">Your Wellness Journey</p>
+            </div>
+          </div>
+          <button id="sidebar-close-btn" class="lg:hidden text-gray-500 hover:text-gray-700" aria-label="Close menu">
+            <i class="fas fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-4 py-6 overflow-y-auto">
+        <div class="mb-6">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 px-3">
+            Main Menu
+          </p>
+          <ul class="space-y-1">
+            <li>
+              <a class="flex items-center gap-3 px-3 py-2.5 bg-emerald-50 text-emerald-700 rounded-lg transition-all" href="#">
+                <i class="w-5 fas fa-utensils"></i>
+                <span class="font-semibold">Meals &amp; Recipes</span>
+              </a>
+            </li>
+            <li>
+              <a class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg transition-all" href="#">
+                <i class="w-5 fas fa-barcode"></i>
+                <span class="font-medium">Product Scanner</span>
+              </a>
+            </li>
+            <li>
+              <a class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg transition-all" href="#">
+                <i class="w-5 fas fa-clipboard-list"></i>
+                <span class="font-medium">Food Log</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="p-4 border-t border-gray-200">
+        <div class="flex items-center gap-3 px-3">
+          <img src="./img/imgi_1_hero-section-img-BKIkSNpb.png" alt="User" class="w-10 h-10 rounded-full object-cover">
+          <div class="flex-1">
+            <p class="font-semibold text-gray-900 text-sm">ALsayed MOhamed</p>
+            <p class="text-xs text-gray-500">Premium Member</p>
+          </div>
+          <i class="text-gray-400 text-sm fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+
+    <div id="main-content" class="ml-72 transition-all duration-300">
+      <header id="header" class="bg-white border-b border-gray-200 sticky top-0 z-30">
+        <div class="px-8 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4 flex-1">
+              <button id="header-menu-btn" class="lg:hidden text-gray-600 p-2 hover:bg-gray-100 rounded-lg" aria-label="Toggle menu">
+                <i class="fas fa-bars text-xl"></i>
+              </button>
+              <div>
+                <h1 class="text-2xl font-bold text-gray-900">Meals &amp; Recipes</h1>
+                <p class="text-sm text-gray-500 mt-1">Discover delicious and nutritious recipes tailored for you</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="search-filters-section" class="px-8 py-6 bg-white border-b border-gray-200">
+        <div>
+          <div class="mb-6">
+            <div class="relative w-full">
+              <i class="-translate-y-1/2 absolute left-4 text-gray-400 top-1/2 fas fa-magnifying-glass"></i>
+              <input type="text" placeholder="Search recipes by name, ingredient, or cuisine..." class="w-full pl-12 pr-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-sm">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 overflow-x-auto pb-2">
+            <button class="area-filter-btn px-4 py-2 bg-emerald-600 text-white rounded-full font-medium text-sm whitespace-nowrap hover:bg-emerald-700 transition-all" data-area="">
+                All Cuisines
+            </button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Afghan">Afghan</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="British">British</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Canadian">Canadian</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Chinese">Chinese</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="French">French</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Indian">Indian</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Italian">Italian</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Japanese">Japanese</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Mexican">Mexican</button>
+            <button class="area-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium text-sm whitespace-nowrap hover:bg-gray-200 transition-all" data-area="Spanish">Spanish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="meal-categories-section" class="px-8 py-6 bg-white">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-gray-900">Browse by Meal Type</h2>
+              <p class="text-xs text-gray-500 mt-0.5">Find the perfect recipe for any time of day</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="category-card bg-gradient-to-br from-red-50 to-rose-50 rounded-xl p-3 border border-red-200 hover:border-red-400 hover:shadow-md cursor-pointer transition-all group" data-category="Beef">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-red-400 to-rose-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="text-sm text-white fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900">Beef</h3>
+                </div>
+            </div>
+            <div class="category-card bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-3 border border-amber-200 hover:border-amber-400 hover:shadow-md cursor-pointer transition-all group" data-category="Chicken">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="text-sm text-white fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900">Chicken</h3>
+                </div>
+            </div>
+            <div class="category-card bg-gradient-to-br from-pink-50 to-rose-50 rounded-xl p-3 border border-pink-200 hover:border-pink-400 hover:shadow-md cursor-pointer transition-all group" data-category="Dessert">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-pink-400 to-rose-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="text-sm text-white fas fa-cake-candles"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900">Dessert</h3>
+                </div>
+            </div>
+            <div class="category-card bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl p-3 border border-yellow-200 hover:border-yellow-400 hover:shadow-md cursor-pointer transition-all group" data-category="Pasta">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="text-sm text-white fas fa-bowl-food"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900">Pasta</h3>
+                </div>
+            </div>
+            <div class="category-card bg-gradient-to-br from-cyan-50 to-blue-50 rounded-xl p-3 border border-cyan-200 hover:border-cyan-400 hover:shadow-md cursor-pointer transition-all group" data-category="Seafood">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="text-sm text-white fas fa-fish"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900">Seafood</h3>
+                </div>
+            </div>
+            <div class="category-card bg-gradient-to-br from-lime-50 to-green-50 rounded-xl p-3 border border-lime-200 hover:border-lime-400 hover:shadow-md cursor-pointer transition-all group" data-category="Vegetarian">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-lime-400 to-green-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="text-sm text-white fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900">Vegetarian</h3>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="all-recipes-section" class="px-8 py-8 bg-gray-50">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">All Recipes</h2>
+              <p class="text-sm text-gray-600 mt-1">Loading recipes...</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex bg-gray-200 rounded-lg p-1" id="view-toggle">
+                <button id="grid-view-btn" class="px-3 py-1.5 bg-white rounded-md shadow-sm" title="Grid View">
+                  <i class="text-gray-700 fas fa-table-cells"></i>
+                </button>
+                <button id="list-view-btn" class="px-3 py-1.5 text-gray-500" title="List View">
+                  <i class="fas fa-list"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="recipes-wrapper" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              </div>
+        </div>
+      </section>
+
+      <section id="recipe-detail-modal" class="px-8 py-8 bg-white" style="display: none;">
+        <div>
+          <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl border-2 border-gray-200 overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+              <div id="recipe-detail-left">
+                <div class="mb-6">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">HIGH PROTEIN</span>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">LOW CARB</span>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full">GLUTEN-FREE</span>
+                  </div>
+                  <h2 class="text-3xl font-bold text-gray-900 mb-2">Recipe Title</h2>
+                  <p class="text-gray-600 mb-4 text-sm leading-relaxed">Instructions text...</p>
+                  
+                  <div class="flex items-center gap-6 mb-6">
+                    <div class="flex items-center gap-2">
+                      <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Chef" class="w-8 h-8 rounded-full object-cover">
+                      <div>
+                        <p class="text-sm font-semibold text-gray-900">Chef Maria Rodriguez</p>
+                        <p class="text-xs text-gray-500">Nutrition Expert</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 text-amber-400 text-sm">
+                      <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                      <span class="text-sm font-bold text-gray-900 ml-1">4.8</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="h-96 rounded-xl overflow-hidden mb-6 shadow-sm">
+                  <img id="detail-image" class="w-full h-full object-cover" src="" alt="">
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-6">
+                  <div class="bg-emerald-50 rounded-xl p-3 text-center">
+                    <i class="mb-1 text-xl text-emerald-600 fas fa-clock"></i>
+                    <p class="text-[10px] text-gray-500">Prep Time</p>
+                    <p class="text-sm font-bold text-gray-900">15 min</p>
+                  </div>
+                  <div class="bg-blue-50 rounded-xl p-3 text-center">
+                    <i class="mb-1 text-xl text-blue-600 fas fa-fire-burner"></i>
+                    <p class="text-[10px] text-gray-500">Cook Time</p>
+                    <p class="text-sm font-bold text-gray-900">20 min</p>
+                  </div>
+                  <div class="bg-purple-50 rounded-xl p-3 text-center">
+                    <i class="mb-1 text-xl text-purple-600 fas fa-utensils"></i>
+                    <p class="text-[10px] text-gray-500">Servings</p>
+                    <p class="text-sm font-bold text-gray-900">4</p>
+                  </div>
+                  <div class="bg-orange-50 rounded-xl p-3 text-center">
+                    <i class="mb-1 text-xl text-orange-600 fas fa-signal"></i>
+                    <p class="text-[10px] text-gray-500">Difficulty</p>
+                    <p class="text-sm font-bold text-gray-900">Medium</p>
+                  </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                  <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="text-emerald-600 fas fa-list-check"></i>Ingredients
+                  </h3>
+                  <div id="ingredients-list" class="space-y-3">
+                      </div>
+                </div>
+              </div>
+
+              <div id="recipe-detail-right">
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 mb-6 border-2 border-emerald-200">
+                  <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="text-emerald-600 fas fa-chart-pie"></i>Nutrition Facts
+                  </h3>
+                  <div class="text-center mb-4 pb-4 border-b-2 border-emerald-200">
+                    <p class="text-sm text-gray-600 mb-1">Calories per serving</p>
+                    <p class="text-5xl font-bold text-gray-900">485</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white rounded-lg p-3 text-center">
+                      <p class="text-xs text-gray-500">Protein</p>
+                      <p class="text-xl font-bold text-emerald-600">42g</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-3 text-center">
+                      <p class="text-xs text-gray-500">Carbs</p>
+                      <p class="text-xl font-bold text-blue-600">18g</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-linear-to-br from-amber-50 to-orange-50 rounded-xl p-6 border-2 border-amber-200">
+                  <h3 class="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
+                    <i class="text-amber-500 fas fa-lightbulb"></i>Pro Tips
+                  </h3>
+                  <ul class="space-y-2 text-sm text-gray-700">
+                    <li class="flex items-start gap-2">
+                      <i class="mt-1 text-emerald-600 fas fa-check"></i>
+                      <span>For best results, use fresh ingredients matching traditional style.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="mt-1 text-emerald-600 fas fa-check"></i>
+                      <span>Leftovers can be stored safely in the fridge for up to 2 days.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-8 pb-8 flex items-center gap-4">
+               </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./java/bootstrap.bundle.min.js"></script>
+    <script src="./java/script.js"></script>
+
+  </body>
+</html>
